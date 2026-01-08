@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Building Layout Generator</title>
+    <meta name="description" content="Automatic building layout generator using evolutionary search algorithm">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🏗️ Building Layout Generator</h1>
+            <p class="subtitle">Evolutionary search for optimal building placement on a 200m × 140m site</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Controls Panel -->
+            <aside class="controls-panel">
+                <h2>⚙️ Generation Controls</h2>
+                
+                <div class="control-group">
+                    <label for="populationSize">
+                        Population Size: <span id="populationSizeValue">50</span>
+                    </label>
+                    <input type="range" id="populationSize" min="20" max="200" value="50" step="10">
+                </div>
+
+                <div class="control-group">
+                    <label for="generations">
+                        Generations: <span id="generationsValue">100</span>
+                    </label>
+                    <input type="range" id="generations" min="50" max="500" value="100" step="25">
+                </div>
+
+                <div class="control-group">
+                    <label for="mutationRate">
+                        Mutation Rate: <span id="mutationRateValue">0.30</span>
+                    </label>
+                    <input type="range" id="mutationRate" min="0.1" max="0.8" value="0.3" step="0.05">
+                </div>
+
+                <div class="control-group">
+                    <label for="layoutCount">
+                        Layouts to Generate: <span id="layoutCountValue">4</span>
+                    </label>
+                    <input type="range" id="layoutCount" min="2" max="8" value="4" step="1">
+                </div>
+
+                <button id="generateBtn" class="generate-btn">
+                    <span class="btn-icon">🚀</span>
+                    Generate Layouts
+                </button>
+
+                <div id="progressContainer" class="progress-container hidden">
+                    <div class="progress-bar">
+                        <div id="progressFill" class="progress-fill"></div>
+                    </div>
+                    <p id="progressText" class="progress-text">Generating...</p>
+                </div>
+
+                <!-- Legend -->
+                <div class="legend">
+                    <h3>📋 Legend</h3>
+                    <div class="legend-item">
+                        <span class="legend-color tower-a"></span>
+                        <span>Tower A (30m × 20m)</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color tower-b"></span>
+                        <span>Tower B (20m × 20m)</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color plaza"></span>
+                        <span>Central Plaza (40m × 40m)</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color site"></span>
+                        <span>Site Boundary</span>
+                    </div>
+                </div>
+
+                <!-- Rules Reference -->
+                <div class="rules-reference">
+                    <h3>📐 Placement Rules</h3>
+                    <ol>
+                        <li>Buildings fully inside site</li>
+                        <li>Building distance ≥ 15m</li>
+                        <li>Boundary distance ≥ 10m</li>
+                        <li>Each Tower A needs Tower B within 60m</li>
+                        <li>No overlap with central plaza</li>
+                    </ol>
+                </div>
+            </aside>
+
+            <!-- Layouts Display -->
+            <section class="layouts-section">
+                <h2>📊 Generated Layouts</h2>
+                <div id="layoutsGrid" class="layouts-grid">
+                    <div class="placeholder-message">
+                        <p>👆 Click "Generate Layouts" to create building configurations</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Built with evolutionary search algorithm • Edge-to-edge distance measurement • Rule-dominant fitness scoring</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
