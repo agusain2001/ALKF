@@ -486,7 +486,7 @@ def plot_layout(layout: Layout, title: str = "Layout") -> plt.Figure:
     VIOLATION_COLOR = '#d9534f'
     SITE_COLOR = '#2a2a4a'
     
-    ax.set_facecolor(SITE_COLOR)
+    ax.set_facecolor('none')
     fig.patch.set_facecolor('none')
     
     padding = 5
