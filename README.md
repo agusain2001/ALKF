@@ -43,6 +43,7 @@ Then open http://localhost:8501 in your browser.
 - **Visual Output**: Canvas-based rendering with color-coded buildings and violation indicators
 - **Configurable Parameters**: Population size, generations, mutation rate via UI sliders
 - **Rule Status Badges**: Each layout shows "✅ All Rules Satisfied" or "❌ Violations: Rule X"
+<img width="1480" height="758" alt="image" src="https://github.com/user-attachments/assets/02430fc6-9216-4abb-9eab-91ca530ddc89" />
 
 ## Rule Implementation Mapping
 
