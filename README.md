@@ -1,6 +1,8 @@
 # Building Layout Generator
 
 An automatic building layout generator that uses an evolutionary search algorithm to explore many possible building configurations on a 200m × 140m site, respecting geometric placement rules.
+<img width="1919" height="926" alt="image" src="https://github.com/user-attachments/assets/e295da0c-e3c6-42d9-8939-f3669b0c8b34" />
+
 
 ## Quick Start
 
